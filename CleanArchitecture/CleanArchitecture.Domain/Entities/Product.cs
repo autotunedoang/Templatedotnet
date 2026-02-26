@@ -1,5 +1,4 @@
-﻿
-namespace CleanArchitecture.Domain.Entities
+﻿namespace CleanArchitecture.Domain.Entities
 {
     public class Product
     {
@@ -7,7 +6,7 @@ namespace CleanArchitecture.Domain.Entities
         public string Name { get; private set; }
         public string Description { get; private set; }
         public decimal Price { get; private set; }
-
+        public Product() { } // Parameterless constructor for EF Core
         public Product(string name, string description, decimal price)
         {
             if (string.IsNullOrWhiteSpace(name))
@@ -19,6 +18,7 @@ namespace CleanArchitecture.Domain.Entities
             Description = description ?? "";
             Price = price;
         }
+
 
         public void UpdateDetails(string name, string description, decimal price)
         {
