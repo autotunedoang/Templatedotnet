@@ -14,7 +14,7 @@ namespace CleanArchitecture.UnitTests.Domain
             decimal price = 19.99m;
 
             // Act
-            var product = new Product(name, description, price);
+            var product = new Product { Name = name, Description = description, Price = price };
 
             // Assert
             Assert.Equal(name, product.Name);
@@ -29,7 +29,7 @@ namespace CleanArchitecture.UnitTests.Domain
         public void CreateProduct_WithInvalidData_ShouldThrowException(string name, string description, decimal price)
         {
             // Act & Assert
-            Assert.Throws<ArgumentException>(() => new Product(name, description, price));
+            Assert.Throws<ArgumentException>(() => new Product { Name = name, Description = description, Price = price });
         }
     }
 }

@@ -1,34 +1,28 @@
-﻿
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace CleanArchitecture.Domain.Entities
 {
+    [Table("products")]
     public class Product
     {
+        [Key]
+        [Column("id")]
         public int Id { get; set; }
-        public string Name { get; private set; }
-        public string Description { get; private set; }
-        public decimal Price { get; private set; }
-
-        public Product(string name, string description, decimal price)
-        {
-            if (string.IsNullOrWhiteSpace(name))
-                throw new ArgumentException("Name cannot be empty", nameof(name));
-            if (price <= 0)
-                throw new ArgumentException("Price must be greater than zero", nameof(price));
-
-            Name = name;
-            Description = description ?? "";
-            Price = price;
-        }
+        [Required]
+        [Column("name")]
+        public string Name { get; set; }
+        [Required]
+        [Column("description")]
+        public string Description { get; set; }
+        [Required]
+        [Column("price")]
+        public decimal Price { get; set; }
 
         public void UpdateDetails(string name, string description, decimal price)
         {
-            if (string.IsNullOrWhiteSpace(name))
-                throw new ArgumentException("Name cannot be empty", nameof(name));
-            if (price <= 0)
-                throw new ArgumentException("Price must be greater than zero", nameof(price));
-
             Name = name;
-            Description = description ?? "";
+            Description = description;
             Price = price;
         }
     }

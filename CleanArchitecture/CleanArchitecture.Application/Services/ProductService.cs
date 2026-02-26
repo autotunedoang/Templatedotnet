@@ -25,11 +25,11 @@ namespace CleanArchitecture.Application.Services
         {
             var products = await _productRepository.GetAllAsync();
             return products.Select(p => new ProductDto(p.Id, p.Name, p.Description, p.Price));
-        }
+        }   
 
         public async Task<ProductDto> CreateAsync(CreateProductDto dto)
         {
-            var product = new Product(dto.Name, dto.Description, dto.Price);
+            var product = new Product { Name = dto.Name, Description = dto.Description, Price = dto.Price };
             var created = await _productRepository.AddAsync(product);
             return new ProductDto(created.Id, created.Name, created.Description, created.Price);
         }

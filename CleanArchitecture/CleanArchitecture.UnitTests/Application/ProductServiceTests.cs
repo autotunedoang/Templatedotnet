@@ -23,7 +23,7 @@ namespace CleanArchitecture.UnitTests.Application
         public async Task GetByIdAsync_ExistingProduct_ShouldReturnProduct()
         {
             // Arrange
-            var product = new Product("Test", "Description", 19.99m);
+            var product = new Product{ Name = "Test", Description = "Description", Price = 19.99m };
             _mockRepository.Setup(repo => repo.GetByIdAsync(It.IsAny<int>()))
                 .ReturnsAsync(product);
 
