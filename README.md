@@ -7,9 +7,9 @@ A modern, clean architecture template for .NET applications following domain-dri
 
 ```
 CleanArchitectureDemo/
-├── Domain/             # Enterprise/domain entities & business rules
-├── Application/        # Business logic & use cases
-├── Infrastructure/     # External concerns (database, file systems, etc.)
+├── Domain/            # Enterprise/domain entities & business rules
+├── Application/       # Business logic & use cases
+├── Infrastructure/    # External concerns (database, file systems, etc.)
 ├── WebApi/            # User interface & API endpoints
 └── UnitTests/         # Unit tests for all layers
 ```
@@ -167,16 +167,3 @@ CleanArchitecture/
 - Microsoft .NET Documentation
 - Entity Framework Core Documentation
 - xUnit Documentation
-
-## 📞 Contact
-
-Twitter - [@JENILSOJITRA25](https://x.com/@JENILSOJITRA25)
-
-Linkdin - [JENILSOJITRA](https://www.linkedin.com/jenilsojitra)
-
-Whatsapp - +91 9512469351
-
-Project Link: [https://github.com/JenilSojitra/CleanArchitectureDemo.git](https://github.com/JenilSojitra/CleanArchitectureDemo.git)
-
----
-⭐️ Star this repository if you find it helpful!
