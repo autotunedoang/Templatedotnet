@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
-using CleanArchitecture.Domain.Entities;
 
 namespace CleanArchitecture.Infrastructure.Data
 {
