@@ -17,6 +17,7 @@ builder.Services.AddProblemDetails(configure =>
     };
 });
 
+builder.Services.AddExceptionHandler<DatabaseExceptionHandler>();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

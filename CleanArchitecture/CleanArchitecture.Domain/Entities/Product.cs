@@ -8,7 +8,8 @@
         public decimal Price { get; private set; }
         public Product() { } // Parameterless constructor for EF Core
 
-        // Constructor with validation Section
+        #region Constructors and Methods
+        // Contoh untuk penerapan bisnis logic, misalnya validasi atau aturan khusus saat memperbarui produk yang akan digunakan di service layer
         public Product(string name, string description, decimal price)
         {
             if (string.IsNullOrWhiteSpace(name))
@@ -21,11 +22,10 @@
             Price = price;
         }
 
-
         public void UpdateDetails(string name, string description, decimal price)
         {
-            //if (string.IsNullOrWhiteSpace(name))
-            //    throw new ArgumentException("Name cannot be empty", nameof(name));
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Name cannot be empty", nameof(name));
             if (price <= 0)
                 throw new ArgumentException("Price must be greater than zero", nameof(price));
 
@@ -33,5 +33,6 @@
             Description = description ?? "";
             Price = price;
         }
+        #endregion
     }
 }
